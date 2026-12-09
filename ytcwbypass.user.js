@@ -104,8 +104,13 @@
 
     // Run observer when DOM is ready
     function init() {
+        let bypassTimer = null;
         const observer = new MutationObserver(() => {
-            checkAndBypass();
+            if (bypassTimer) return;
+            bypassTimer = setTimeout(() => {
+                bypassTimer = null;
+                checkAndBypass();
+            }, 150);
         });
 
         observer.observe(document.body || document.documentElement, {
